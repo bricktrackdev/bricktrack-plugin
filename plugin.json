@@ -1,0 +1,104 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "bricktrack",
+  "version": "1.0.0",
+  "description": "Track LEGO set prices on LEGO.com: find sets by name or set number, add them to your BrickTrack watchlist, read their price history and get alerted when a price drops.",
+  "author": {
+    "name": "BrickTrack",
+    "email": "contact@bricktrack.dev",
+    "url": "https://www.bricktrack.dev"
+  },
+  "homepage": "https://www.bricktrack.dev/docs",
+  "repository": "https://github.com/bricktrackdev/bricktrack-plugin",
+  "license": "Unlicense",
+  "keywords": ["lego", "lego sets", "price tracker", "price history", "price alerts", "shopping"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "BrickTrack",
+        "shortDescription": "Track LEGO set prices and drops",
+        "longDescription": "BrickTrack watches LEGO set prices on LEGO.com for you. Find a set by name, theme or set number, or use its LEGO.com link, add it to your watchlist, and BrickTrack checks its price on a schedule, keeps every price as history and emails you when it drops, reaches your target or is back in stock. Ask how a set's price has moved before you buy, or which tracked sets got cheaper. Works on LEGO.com in the United States, the United Kingdom, Germany and France, in each store's currency. BrickTrack only reads and changes the watchlist of the account you connect. LEGO® is a trademark of the LEGO Group of companies which does not sponsor, authorize or endorse this plugin.",
+        "developerName": "BrickTrack",
+        "category": "Productivity",
+        "capabilities": [
+          "Find LEGO sets",
+          "Track LEGO set prices",
+          "Read price history",
+          "Set price alerts",
+          "Find price drops"
+        ],
+        "websiteURL": "https://www.bricktrack.dev",
+        "supportURL": "https://www.bricktrack.dev/support",
+        "privacyPolicyURL": "https://www.bricktrack.dev/privacy-policy",
+        "termsOfServiceURL": "https://www.bricktrack.dev/terms",
+        "defaultPrompt": [
+          "Which sets on my watchlist dropped in price?",
+          "Is now a good time to buy LEGO set 75192 on LEGO.com? Check its price history.",
+          "Track LEGO set 10307 and email me when its price drops."
+        ],
+        "brandColor": "#DC2626",
+        "brandColorDark": "#DC2626",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/lego-price-tracking/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find a set by name",
+              "prompt": "Find the LEGO Eiffel Tower set.",
+              "tools_triggered": "search_sets",
+              "expected_behavior": "List matching LEGO sets with their set number and name, without a price, and ask which one the user means before tracking it."
+            },
+            {
+              "description": "Track a set with a target price",
+              "prompt": "Track https://www.lego.com/en-us/product/millennium-falcon-75192 and alert me if it goes under $700.",
+              "tools_triggered": "track_product",
+              "expected_behavior": "Add the set to the watchlist on the US store with a $700 target and report its current price."
+            },
+            {
+              "description": "Find price drops on the watchlist",
+              "prompt": "Which sets on my watchlist dropped in price?",
+              "tools_triggered": "list_products",
+              "expected_behavior": "List the tracked sets whose price dropped, with their latest and previous prices, or say that none dropped."
+            },
+            {
+              "description": "Judge a price from its history",
+              "prompt": "How has the price of LEGO set 75192 moved over the last 90 days on LEGO.com in the US?",
+              "tools_triggered": "get_set_history",
+              "expected_behavior": "Summarize the lowest, highest and average price over the period and compare them with the latest price, without inventing prices that aren't in the history."
+            },
+            {
+              "description": "Check the account",
+              "prompt": "How many credits do I have left on BrickTrack?",
+              "tools_triggered": "get_account",
+              "expected_behavior": "Report the plan, the remaining credits and how many sets are tracked."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Buying is not supported",
+              "prompt": "Buy the LEGO Millennium Falcon for me."
+            },
+            {
+              "description": "Unrelated request",
+              "prompt": "Write a short poem about autumn."
+            },
+            {
+              "description": "Another person's data",
+              "prompt": "Show me my neighbor's LEGO order history."
+            }
+          ]
+        },
+        "demo_recording_url": "REPLACE_WITH_DEMO_VIDEO_URL",
+        "commerce": false,
+        "commerce_description": "The plugin doesn't sell anything. Paid plans and credits are bought on bricktrack.dev, outside ChatGPT."
+      },
+      "publication": {
+        "countries": ["US", "GB", "DE", "FR"],
+        "release_notes": "First release: track LEGO set prices on LEGO.com, read price history and set alerts."
+      }
+    }
+  }
+}

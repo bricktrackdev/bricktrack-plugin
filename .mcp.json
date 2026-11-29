@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bricktrack": {
+      "type": "http",
+      "url": "https://www.bricktrack.dev/api/mcp"
+    }
+  }
+}

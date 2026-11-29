@@ -1,0 +1,14 @@
+{
+  "name": "bricktrack",
+  "version": "1.0.0",
+  "description": "Track LEGO set prices on LEGO.com from Claude: find sets by name or set number, add them to your BrickTrack watchlist, read their price history and get alerted when a price drops, reaches your target or a set is back in stock.",
+  "author": {
+    "name": "BrickTrack",
+    "email": "contact@bricktrack.dev",
+    "url": "https://www.bricktrack.dev"
+  },
+  "homepage": "https://www.bricktrack.dev/docs",
+  "repository": "https://github.com/bricktrackdev/bricktrack-plugin",
+  "license": "Unlicense",
+  "keywords": ["lego", "lego sets", "price tracker", "price history", "price alerts", "shopping"]
+}
