@@ -8,6 +8,14 @@ BrickTrack tracks LEGO set prices on LEGO.com for you. Find a set by name, theme
 
 A BrickTrack account. Sign up for free at [bricktrack.dev](https://www.bricktrack.dev): the free plan tracks up to 50 sets, checked daily, with the last 30 days of price history and 200 requests a month from the plugin. The first time you use the plugin, you log in to BrickTrack and allow access.
 
+## Install in OpenClaw
+
+```bash
+openclaw plugins install clawhub:@bricktrack/bricktrack
+```
+
+The plugin adds the BrickTrack connector and its skill. On first use, sign in to BrickTrack with the **Sign in** button OpenClaw shows in a direct chat, or run `openclaw mcp login bricktrack` while the Gateway runs.
+
 ## What you can ask
 
 - "Which sets on my watchlist dropped in price?"
@@ -22,13 +30,13 @@ Searching finds official LEGO sets by name, theme or set number, with their name
 ## What's inside
 
 - **BrickTrack connector**: BrickTrack's MCP server at `https://www.bricktrack.dev/api/mcp`. It finds LEGO sets, manages your watchlist and reads price history.
-- **lego-price-tracking skill**: teaches Claude when to use each tool, which ones spend credits, and to confirm before removing a set.
+- **lego-price-tracking skill**: teaches the agent when to use each tool, which ones spend credits, and to confirm before removing a set.
 
 ## Data and privacy
 
-The plugin talks only to BrickTrack's server at `www.bricktrack.dev`. It sends what you ask Claude to look up or change: search words, LEGO set numbers and LEGO.com links, target prices and alert settings. BrickTrack stores your watchlist and its price history in your account; it never sees your LEGO account or your orders. Read the [privacy policy](https://www.bricktrack.dev/privacy-policy) and the [terms](https://www.bricktrack.dev/terms).
+The plugin talks only to BrickTrack's server at `www.bricktrack.dev`. It sends what you ask the agent to look up or change: search words, LEGO set numbers and LEGO.com links, target prices and alert settings. BrickTrack stores your watchlist and its price history in your account; it never sees your LEGO account or your orders. Read the [privacy policy](https://www.bricktrack.dev/privacy-policy) and the [terms](https://www.bricktrack.dev/terms).
 
-Each price check of a tracked set costs 1 credit, and a set checked daily uses about 30 credits a month. Each alert email costs credits too, from 20 on the free plan down to 1 on Business, and the free plan emails alerts for 5 sets. Claude tells you before running a tool that spends credits.
+Each price check of a tracked set costs 1 credit, and a set checked daily uses about 30 credits a month. Each alert email costs credits too, from 20 on the free plan down to 1 on Business, and the free plan emails alerts for 5 sets. The agent tells you before running a tool that spends credits.
 
 ## Support
 
